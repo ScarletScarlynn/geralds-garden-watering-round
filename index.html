@@ -85,9 +85,9 @@
     canvas.style.width = `${viewW}px`;
     canvas.style.height = `${viewH}px`;
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    clampTarget();
   }
 
-  resize();
   window.addEventListener('resize', resize);
 
   // Gerald's state. x/y are the center of his body on screen coordinates.
@@ -101,6 +101,8 @@
     scale: 1
   };
 
+  resize();
+
   const keys = {
     ArrowLeft: false,
     ArrowRight: false,
@@ -108,7 +110,7 @@
     ArrowDown: false
   };
 
-  const MOVE_SPEED = 4.5; // logical pixels per frame in key nudge mode
+  const MOVE_SPEED = 4.5; // logical pixels per 16ms in key nudge mode
   const LERP = 0.12;
 
   function clampTarget() {
@@ -171,8 +173,9 @@
       const length = Math.hypot(dx, dy) || 1;
       const normalizedX = dx / length;
       const normalizedY = dy / length;
-      gerald.targetX += normalizedX * MOVE_SPEED;
-      gerald.targetY += normalizedY * MOVE_SPEED;
+      const step = MOVE_SPEED * deltaMs / 16;
+      gerald.targetX += normalizedX * step;
+      gerald.targetY += normalizedY * step;
       clampTarget();
     }
 
@@ -272,8 +275,8 @@
 
   function drawGerald() {
     const s = gerald.scale;
-    const bodyW = 58 * s;
-    const bodyH = 44 * s;
+    const bodyW = 58;
+    const bodyH = 44;
     const x = gerald.x;
     const y = gerald.y;
     const wobbleRotation = Math.sin(gerald.wobble * 2.1) * 0.05 + gerald.angle;

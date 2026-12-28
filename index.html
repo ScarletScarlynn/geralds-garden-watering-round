@@ -1,0 +1,493 @@
+<!doctype html><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' data:; style-src 'unsafe-inline'; img-src data:; media-src data:; font-src data:; base-uri 'none'; form-action 'none'">
+<html lang="en">
+<head><script type="importmap">{"imports":{"project:src/garden-rules.js":"data:text/javascript;base64,ZXhwb3J0IGZ1bmN0aW9uIGlzUG9pbnRJblJlY3QocmVjdCwgcG9pbnQpIHsKICByZXR1cm4gKAogICAgcG9pbnQueCA+PSByZWN0LnggJiYKICAgIHBvaW50LnggPD0gcmVjdC54ICsgcmVjdC53ICYmCiAgICBwb2ludC55ID49IHJlY3QueSAmJgogICAgcG9pbnQueSA8PSByZWN0LnkgKyByZWN0LmgKICApOwp9CgpleHBvcnQgZnVuY3Rpb24gY3JlYXRlQmVkKHsgaWQsIHgsIHksIHcsIGgsIHRhcmdldCA9IDEgfSkgewogIHJldHVybiB7CiAgICBpZCwKICAgIHgsCiAgICB5LAogICAgdywKICAgIGgsCiAgICB0YXJnZXQsCiAgICB3YXRlcjogMCwKICAgIGJsb29tZWQ6IGZhbHNlCiAgfTsKfQoKZXhwb3J0IGZ1bmN0aW9uIGNyZWF0ZUdhcmRlbihiZWREZWZzLCBvcHRpb25zID0ge30pIHsKICBjb25zdCBjb25maWcgPSB7CiAgICBkcm9wU3BlZWQ6IDEyMCwgICAgICAgIC8vIGxvZ2ljYWwgcHggcGVyIHNlY29uZAogICAgZHJvcFJhZGl1czogNiwKICAgIHBvaW50c1BlckRyb3A6IDEwLAogICAgcG9pbnRzUGVyQmxvb206IDUwLAogICAgc3BpbGxQZW5hbHR5OiA1LAogICAgLi4ub3B0aW9ucwogIH07CgogIGNvbnN0IGJlZHMgPSBiZWREZWZzLm1hcCgoYmVkRGVmKSA9PiBjcmVhdGVCZWQoYmVkRGVmKSk7CgogIHJldHVybiB7CiAgICBiZWRzLAogICAgZHJvcHM6IFtdLAogICAgY2F1Z2h0RHJvcHM6IDAsCiAgICBzcGlsbGVkRHJvcHM6IDAsCiAgICBiZWRzQmxvb21lZDogMCwKICAgIG5leHREcm9wSWQ6IDEsCiAgICBzY29yZTogMCwKICAgIGNvbmZpZwogIH07Cn0KCmV4cG9ydCBmdW5jdGlvbiBnZXRCZWRBdFBvaW50KGdhcmRlbiwgeCwgeSkgewogIHJldHVybiBnYXJkZW4uYmVkcy5maW5kKChiZWQpID0+CiAgICBpc1BvaW50SW5SZWN0KGJlZCwgeyB4LCB5IH0pCiAgKSB8fCBudWxsOwp9CgpleHBvcnQgZnVuY3Rpb24gc3Bhd25Ecm9wKGdhcmRlbiwgeCwgeSkgewogIGNvbnN0IGRyb3AgPSB7CiAgICBpZDogZ2FyZGVuLm5leHREcm9wSWQrKywKICAgIHgsCiAgICB5LAogICAgcmFkaXVzOiBnYXJkZW4uY29uZmlnLmRyb3BSYWRpdXMsCiAgICBzcGVlZDogZ2FyZGVuLmNvbmZpZy5kcm9wU3BlZWQsCiAgICByZXNvbHZlZDogZmFsc2UKICB9OwogIGdhcmRlbi5kcm9wcy5wdXNoKGRyb3ApOwogIHJldHVybiBkcm9wOwp9CgpleHBvcnQgZnVuY3Rpb24gY2F0Y2hEcm9wKGdhcmRlbiwgZHJvcCwgYmVkKSB7CiAgZHJvcC5yZXNvbHZlZCA9IHRydWU7CiAgYmVkLndhdGVyICs9IDE7CiAgZ2FyZGVuLmNhdWdodERyb3BzICs9IDE7CiAgZ2FyZGVuLnNjb3JlICs9IGdhcmRlbi5jb25maWcucG9pbnRzUGVyRHJvcDsKCiAgaWYgKCFiZWQuYmxvb21lZCAmJiBiZWQud2F0ZXIgPj0gYmVkLnRhcmdldCkgewogICAgYmVkLmJsb29tZWQgPSB0cnVlOwogICAgZ2FyZGVuLmJlZHNCbG9vbWVkICs9IDE7CiAgICBnYXJkZW4uc2NvcmUgKz0gZ2FyZGVuLmNvbmZpZy5wb2ludHNQZXJCbG9vbTsKICB9Cn0KCmV4cG9ydCBmdW5jdGlvbiBzcGlsbERyb3AoZ2FyZGVuLCBkcm9wKSB7CiAgZHJvcC5yZXNvbHZlZCA9IHRydWU7CiAgZ2FyZGVuLnNwaWxsZWREcm9wcyArPSAxOwogIGdhcmRlbi5zY29yZSA9IE1hdGgubWF4KDAsIGdhcmRlbi5zY29yZSAtIGdhcmRlbi5jb25maWcuc3BpbGxQZW5hbHR5KTsKfQoKZXhwb3J0IGZ1bmN0aW9uIHVwZGF0ZUdhcmRlbihnYXJkZW4sIGRlbHRhTXMsIGdyb3VuZFkpIHsKICBjb25zdCBzZWNvbmRzID0gZGVsdGFNcyAvIDEwMDA7CgogIGZvciAoY29uc3QgZHJvcCBvZiBnYXJkZW4uZHJvcHMpIHsKICAgIGlmIChkcm9wLnJlc29sdmVkKSBjb250aW51ZTsKCiAgICBjb25zdCBzdGFydFkgPSBkcm9wLnk7CiAgICBkcm9wLnkgKz0gZHJvcC5zcGVlZCAqIHNlY29uZHM7CiAgICBjb25zdCBlbmRZID0gZHJvcC55OwoKICAgIGxldCBoaXRCZWQgPSBudWxsOwogICAgZm9yIChjb25zdCBiZWQgb2YgZ2FyZGVuLmJlZHMpIHsKICAgICAgaWYgKGRyb3AueCA+PSBiZWQueCAmJiBkcm9wLnggPD0gYmVkLnggKyBiZWQudykgewogICAgICAgIGNvbnN0IG1pblkgPSBNYXRoLm1pbihzdGFydFksIGVuZFkpOwogICAgICAgIGNvbnN0IG1heFkgPSBNYXRoLm1heChzdGFydFksIGVuZFkpOwogICAgICAgIGlmIChtYXhZID49IGJlZC55ICYmIG1pblkgPD0gYmVkLnkgKyBiZWQuaCkgewogICAgICAgICAgaGl0QmVkID0gYmVkOwogICAgICAgICAgYnJlYWs7CiAgICAgICAgfQogICAgICB9CiAgICB9CgogICAgaWYgKGhpdEJlZCkgewogICAgICBjYXRjaERyb3AoZ2FyZGVuLCBkcm9wLCBoaXRCZWQpOwogICAgfSBlbHNlIGlmIChkcm9wLnkgKyBkcm9wLnJhZGl1cyA+PSBncm91bmRZKSB7CiAgICAgIHNwaWxsRHJvcChnYXJkZW4sIGRyb3ApOwogICAgfQogIH0KCiAgZ2FyZGVuLmRyb3BzID0gZ2FyZGVuLmRyb3BzLmZpbHRlcigoZHJvcCkgPT4gIWRyb3AucmVzb2x2ZWQpOwp9CgpleHBvcnQgZnVuY3Rpb24gaXNSb3VuZENvbXBsZXRlKGdhcmRlbikgewogIHJldHVybiBnYXJkZW4uYmVkcy5ldmVyeSgoYmVkKSA9PiBiZWQuYmxvb21lZCk7Cn0KCmV4cG9ydCBmdW5jdGlvbiBnZXRHYXJkZW5SZXBvcnQoZ2FyZGVuKSB7CiAgcmV0dXJuIHsKICAgIGJlZHM6IGdhcmRlbi5iZWRzLm1hcCgoYmVkKSA9PiAoewogICAgICBpZDogYmVkLmlkLAogICAgICB3YXRlcjogYmVkLndhdGVyLAogICAgICB0YXJnZXQ6IGJlZC50YXJnZXQsCiAgICAgIGJsb29tZWQ6IGJlZC5ibG9vbWVkCiAgICB9KSksCiAgICBiZWRzQmxvb21lZDogZ2FyZGVuLmJlZHNCbG9vbWVkLAogICAgdG90YWxCZWRzOiBnYXJkZW4uYmVkcy5sZW5ndGgsCiAgICBjYXVnaHREcm9wczogZ2FyZGVuLmNhdWdodERyb3BzLAogICAgc3BpbGxlZERyb3BzOiBnYXJkZW4uc3BpbGxlZERyb3BzLAogICAgc2NvcmU6IGdhcmRlbi5zY29yZSwKICAgIHJvdW5kQ29tcGxldGU6IGlzUm91bmRDb21wbGV0ZShnYXJkZW4pCiAgfTsKfQo="}}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Gerald's Garden Watering Round</title>
+<style>
+  :root {
+    --sky-top: #b7e4fa;
+    --sky-bottom: #eaf7e8;
+    --grass: #7cb86a;
+    --soil: #6b4a2f;
+    --bed-edge: #8a5a3a;
+    --hint: rgba(20, 20, 20, 0.55);
+    --hint-bg: rgba(255, 255, 255, 0.35);
+    --hint-text: #2f2f2f;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: var(--sky-top);
+    font-family: 'Segoe UI', 'Helvetica Neue', sans-serif;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    position: relative;
+  }
+
+  canvas {
+    display: block;
+    width: 100vw;
+    height: 100vh;
+    touch-action: none;
+    cursor: grab;
+  }
+
+  canvas:active {
+    cursor: grabbing;
+  }
+
+  .hint {
+    position: absolute;
+    left: 50%;
+    bottom: 1rem;
+    transform: translateX(-50%);
+    padding: 0.5rem 1rem;
+    border-radius: 999px;
+    background: var(--hint-bg);
+    color: var(--hint-text);
+    font-size: clamp(0.75rem, 2.5vw, 1rem);
+    pointer-events: none;
+    white-space: nowrap;
+    backdrop-filter: blur(4px);
+  }
+</style>
+</head>
+<body>
+<canvas id="gardenCanvas" aria-label="Gerald's garden watering round game canvas"></canvas>
+<div class="hint">Drag / tap or use arrow keys to nudge Gerald</div>
+<script type="module">
+  const canvas = document.getElementById('gardenCanvas');
+  const ctx = canvas.getContext('2d');
+
+  const DPR = Math.min(window.devicePixelRatio || 1, 2);
+  let viewW = window.innerWidth;
+  let viewH = window.innerHeight;
+
+  function resize() {
+    viewW = window.innerWidth;
+    viewH = window.innerHeight;
+    canvas.width = Math.floor(viewW * DPR);
+    canvas.height = Math.floor(viewH * DPR);
+    canvas.style.width = `${viewW}px`;
+    canvas.style.height = `${viewH}px`;
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    clampTarget();
+  }
+
+  window.addEventListener('resize', resize);
+
+  // Gerald's state. x/y are the center of his body on screen coordinates.
+  const gerald = {
+    x: viewW * 0.5,
+    y: viewH * 0.68,
+    targetX: viewW * 0.5,
+    targetY: viewH * 0.68,
+    wobble: 0,
+    angle: 0,
+    scale: 1
+  };
+
+  resize();
+
+  const keys = {
+    ArrowLeft: false,
+    ArrowRight: false,
+    ArrowUp: false,
+    ArrowDown: false
+  };
+
+  const MOVE_SPEED = 4.5; // logical pixels per 16ms in key nudge mode
+  const LERP = 0.12;
+
+  function clampTarget() {
+    const margin = 60;
+    gerald.targetX = Math.max(margin, Math.min(viewW - margin, gerald.targetX));
+    gerald.targetY = Math.max(viewH * 0.35, Math.min(viewH - margin, gerald.targetY));
+  }
+
+  window.addEventListener('keydown', (event) => {
+    if (event.key in keys) {
+      keys[event.key] = true;
+      event.preventDefault();
+    }
+  });
+
+  window.addEventListener('keyup', (event) => {
+    if (event.key in keys) {
+      keys[event.key] = false;
+      event.preventDefault();
+    }
+  });
+
+  function setPointerTarget(clientX, clientY) {
+    gerald.targetX = clientX;
+    gerald.targetY = clientY;
+    clampTarget();
+  }
+
+  canvas.addEventListener('pointerdown', (event) => {
+    canvas.setPointerCapture?.(event.pointerId);
+    setPointerTarget(event.clientX, event.clientY);
+  });
+
+  canvas.addEventListener('pointermove', (event) => {
+    if (event.buttons === 1 || event.pointerType === 'touch') {
+      setPointerTarget(event.clientX, event.clientY);
+    }
+  });
+
+  canvas.addEventListener('pointerup', () => {
+    // keep last target; no further action needed
+  });
+
+  canvas.addEventListener('pointercancel', () => {
+    // keep last target; no further action needed
+  });
+
+  function update(deltaMs) {
+    gerald.wobble += deltaMs * 0.006;
+
+    // Keyboard nudge: move target continuously while key is held.
+    let dx = 0;
+    let dy = 0;
+    if (keys.ArrowLeft) dx -= 1;
+    if (keys.ArrowRight) dx += 1;
+    if (keys.ArrowUp) dy -= 1;
+    if (keys.ArrowDown) dy += 1;
+
+    if (dx !== 0 || dy !== 0) {
+      const length = Math.hypot(dx, dy) || 1;
+      const normalizedX = dx / length;
+      const normalizedY = dy / length;
+      const step = MOVE_SPEED * deltaMs / 16;
+      gerald.targetX += normalizedX * step;
+      gerald.targetY += normalizedY * step;
+      clampTarget();
+    }
+
+    // Smoothly ease Gerald toward target.
+    const prevX = gerald.x;
+    const prevY = gerald.y;
+    gerald.x += (gerald.targetX - gerald.x) * LERP;
+    gerald.y += (gerald.targetY - gerald.y) * LERP;
+
+    const movedX = Math.abs(gerald.x - prevX);
+    const movedY = Math.abs(gerald.y - prevY);
+    if (movedX > 0.02 || movedY > 0.02) {
+      const targetAngle = Math.atan2(gerald.targetY - gerald.y, gerald.targetX - gerald.x);
+      gerald.angle = targetAngle * 0.3;
+    } else {
+      gerald.angle *= 0.95;
+    }
+
+    gerald.scale = Math.max(0.55, Math.min(1.1, Math.min(viewW, viewH) / 520));
+  }
+
+  function drawBackground() {
+    // Sky gradient
+    const skyGradient = ctx.createLinearGradient(0, 0, 0, viewH);
+    skyGradient.addColorStop(0, '#b7e4fa');
+    skyGradient.addColorStop(1, '#eaf7e8');
+    ctx.fillStyle = skyGradient;
+    ctx.fillRect(0, 0, viewW, viewH);
+
+    // Sun
+    ctx.save();
+    ctx.fillStyle = '#fff6b0';
+    ctx.shadowColor = '#fff2a8';
+    ctx.shadowBlur = 30;
+    ctx.beginPath();
+    ctx.arc(viewW * 0.12, viewH * 0.15, Math.min(viewW, viewH) * 0.07, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+
+    // Grass ground
+    ctx.fillStyle = '#7cb86a';
+    ctx.fillRect(0, viewH * 0.45, viewW, viewH * 0.55);
+
+    // Flower beds
+    drawFlowerBed(viewW * 0.08, viewH * 0.58, viewW * 0.42, viewH * 0.16);
+    drawFlowerBed(viewW * 0.55, viewH * 0.58, viewW * 0.37, viewH * 0.16);
+    drawFlowerBed(viewW * 0.2, viewH * 0.78, viewW * 0.6, viewH * 0.14);
+  }
+
+  function drawFlowerBed(x, y, w, h) {
+    // Soil
+    ctx.save();
+    roundRect(ctx, x, y, w, h, 10);
+    ctx.fillStyle = '#6b4a2f';
+    ctx.shadowColor = 'rgba(0,0,0,0.15)';
+    ctx.shadowBlur = 6;
+    ctx.fill();
+    ctx.restore();
+
+    // Bed edge
+    ctx.save();
+    roundRect(ctx, x - 4, y - 4, w + 8, h + 8, 12);
+    ctx.strokeStyle = '#8a5a3a';
+    ctx.lineWidth = 3;
+    ctx.stroke();
+    ctx.restore();
+
+    // Stylized flowers
+    const flowers = [
+      { cx: 0.22, cy: 0.4, color: '#ff8fa3', size: 1 },
+      { cx: 0.48, cy: 0.6, color: '#ffd670', size: 0.9 },
+      { cx: 0.74, cy: 0.35, color: '#ff8fa3', size: 1.1 },
+      { cx: 0.85, cy: 0.65, color: '#c8b6ff', size: 0.8 }
+    ];
+
+    for (const flower of flowers) {
+      const fx = x + w * flower.cx;
+      const fy = y + h * flower.cy;
+      const stemHeight = h * 0.3 * flower.size;
+      ctx.strokeStyle = '#3f6a32';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(fx, fy + stemHeight * 0.4);
+      ctx.lineTo(fx, fy);
+      ctx.stroke();
+
+      ctx.fillStyle = flower.color;
+      ctx.beginPath();
+      ctx.arc(fx, fy, Math.max(3, Math.min(w, h) * 0.07 * flower.size), 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#fff4e6';
+      ctx.beginPath();
+      ctx.arc(fx, fy, Math.max(1.5, Math.min(w, h) * 0.03 * flower.size), 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  function drawGerald() {
+    const s = gerald.scale;
+    const bodyW = 58;
+    const bodyH = 44;
+    const x = gerald.x;
+    const y = gerald.y;
+    const wobbleRotation = Math.sin(gerald.wobble * 2.1) * 0.05 + gerald.angle;
+
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(wobbleRotation);
+    ctx.scale(s, s);
+
+    // Tail
+    drawFoxTail();
+
+    // Legs
+    drawFoxLegs();
+
+    // Body
+    ctx.save();
+    ctx.fillStyle = '#d97a3a';
+    ctx.strokeStyle = '#9c4f1e';
+    ctx.lineWidth = 2;
+    ellipse(ctx, 0, 0, bodyW / 2, bodyH / 2);
+    ctx.fill();
+    ctx.stroke();
+
+    // White belly patch
+    ctx.fillStyle = '#fce7cf';
+    ellipse(ctx, 0, 7, bodyW * 0.32, bodyH * 0.25);
+    ctx.fill();
+    ctx.restore();
+
+    // Head
+    ctx.save();
+    ctx.translate(22, -18);
+    ctx.rotate(Math.sin(gerald.wobble * 2.7) * 0.04);
+    drawFoxHead();
+    ctx.restore();
+
+    // Watering can
+    drawWateringCan();
+
+    ctx.restore();
+  }
+
+  function drawFoxHead() {
+    const headW = 36;
+    const headH = 30;
+
+    // Ears
+    ctx.fillStyle = '#d97a3a';
+    ctx.strokeStyle = '#9c4f1e';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(-12, -4);
+    ctx.lineTo(-18, -28);
+    ctx.lineTo(-4, -18);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.moveTo(12, -4);
+    ctx.lineTo(18, -28);
+    ctx.lineTo(4, -18);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    // Head base
+    ctx.beginPath();
+    ctx.ellipse(0, 0, headW / 2, headH / 2, 0, 0, Math.PI * 2);
+    ctx.fillStyle = '#d97a3a';
+    ctx.fill();
+    ctx.strokeStyle = '#9c4f1e';
+    ctx.stroke();
+
+    // Snout
+    ctx.fillStyle = '#fce7cf';
+    ctx.beginPath();
+    ctx.ellipse(5, 5, 12, 9, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Nose
+    ctx.fillStyle = '#2f2f2f';
+    ctx.beginPath();
+    ctx.arc(10, 2, 2.5, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Eyes
+    ctx.fillStyle = '#2f2f2f';
+    ctx.beginPath();
+    ctx.arc(2, -6, 2.2, 0, Math.PI * 2);
+    ctx.arc(14, -6, 2.2, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  function drawFoxLegs() {
+    const legSwing = Math.sin(gerald.wobble * 4) * 3;
+    ctx.strokeStyle = '#9c4f1e';
+    ctx.fillStyle = '#d97a3a';
+    ctx.lineWidth = 2;
+
+    for (const legX of [-16, 16]) {
+      ctx.save();
+      ctx.translate(legX, 14);
+      ctx.rotate(legSwing * 0.02 * (legX > 0 ? -1 : 1));
+      roundRect(ctx, -4, 0, 8, 20, 3);
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+    }
+  }
+
+  function drawFoxTail() {
+    const tailSway = Math.sin(gerald.wobble * 1.7) * 0.2;
+    ctx.save();
+    ctx.translate(-22, -10);
+    ctx.rotate(-0.45 + tailSway);
+    ctx.fillStyle = '#d97a3a';
+    ctx.strokeStyle = '#9c4f1e';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.quadraticCurveTo(-30, -18, -44, -4);
+    ctx.quadraticCurveTo(-30, 2, 0, 6);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    // Tail tip
+    ctx.fillStyle = '#fce7cf';
+    ctx.beginPath();
+    ctx.ellipse(-38, -6, 7, 4, -0.3, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawWateringCan() {
+    const sway = Math.sin(gerald.wobble * 3.1) * 0.12;
+    ctx.save();
+    ctx.translate(20, 0);
+    ctx.rotate(sway);
+
+    // Can body
+    ctx.fillStyle = '#7289a3';
+    ctx.strokeStyle = '#41566a';
+    ctx.lineWidth = 2;
+    roundRect(ctx, -8, -12, 30, 22, 5);
+    ctx.fill();
+    ctx.stroke();
+
+    // Spout
+    ctx.beginPath();
+    ctx.moveTo(14, -6);
+    ctx.lineTo(36, -18);
+    ctx.lineTo(36, -12);
+    ctx.lineTo(18, 0);
+    ctx.closePath();
+    ctx.fillStyle = '#7289a3';
+    ctx.fill();
+    ctx.stroke();
+
+    // Handle
+    ctx.beginPath();
+    ctx.ellipse(2, -8, 8, 7, -0.2, 0, Math.PI * 2);
+    ctx.strokeStyle = '#41566a';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    ctx.restore();
+  }
+
+  function draw() {
+    drawBackground();
+    drawGerald();
+
+    // Simple drop indicator for future drip position
+    const dripX = gerald.x + 28 * gerald.scale;
+    const dripY = gerald.y - 12 * gerald.scale;
+    ctx.beginPath();
+    ctx.fillStyle = 'rgba(90, 180, 255, 0.7)';
+    ctx.arc(dripX, dripY, 2.2 * gerald.scale, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  function roundRect(context, x, y, w, h, r) {
+    context.beginPath();
+    context.moveTo(x + r, y);
+    context.arcTo(x + w, y, x + w, y + h, r);
+    context.arcTo(x + w, y + h, x, y + h, r);
+    context.arcTo(x, y + h, x, y, r);
+    context.arcTo(x, y, x + w, y, r);
+    context.closePath();
+  }
+
+  function ellipse(context, x, y, rx, ry) {
+    context.beginPath();
+    context.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2);
+  }
+
+  let lastTime = performance.now();
+  function loop(now) {
+    const deltaMs = Math.min(now - lastTime, 50);
+    lastTime = now;
+
+    update(deltaMs);
+    draw();
+
+    requestAnimationFrame(loop);
+  }
+
+  requestAnimationFrame(loop);
+</script>
+</body>
+</html>
